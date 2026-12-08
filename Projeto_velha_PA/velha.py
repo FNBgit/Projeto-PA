@@ -1,22 +1,20 @@
 from random import randint
 
-
+"""Cria uma matriz tamanho x tamanho preenchida com 0 (nada)."""
 def criar_tabuleiro(tamanho=3):
-  """Cria uma matriz tamanho x tamanho preenchida com 0 (vazio)."""
   return [[0 for _ in range(tamanho)] for _ in range(tamanho)]
 
 
+"""Converte o valor interno se for 1 é X e se for 2 é O (enquanto 0 é .)."""
 def formatar_celula(valor):
-  """Converte o valor interno (0, 1, 2) para exibição amigável."""
   if valor == 1:
     return "X"
   elif valor == 2:
     return "O"
   return "."
 
-
+"""Exibe o tabuleiro."""
 def exibir_tabuleiro(tabuleiro):
-  """Exibe o tabuleiro formatado no console com índices."""
   tamanho = len(tabuleiro)
   print("    " + " ".join(str(c) for c in range(tamanho)))
   for i, linha in enumerate(tabuleiro):
@@ -24,9 +22,8 @@ def exibir_tabuleiro(tabuleiro):
     print(f" {i}  {celulas}")
   print()
 
-
+"""Verifica se a posição existe no tabuleiro e está vazia."""
 def jogada_valida(tabuleiro, linha, coluna):
-  """Verifica se a posição existe no tabuleiro e está vazia."""
   tamanho = len(tabuleiro)
   return (
       0 <= linha < tamanho
@@ -35,8 +32,8 @@ def jogada_valida(tabuleiro, linha, coluna):
   )
 
 
-def obter_jogada_usuario(tabuleiro, simbolo):
   """Solicita ao jogador humano uma jogada válida."""
+  def obter_jogada_usuario(tabuleiro, simbolo):
   tamanho = len(tabuleiro)
   while True:
     try:
@@ -48,9 +45,8 @@ def obter_jogada_usuario(tabuleiro, simbolo):
     except ValueError:
       print("Entrada inválida! Digite apenas números inteiros.")
 
-
+"""Escolhe aleatoriamente uma casa livre no tabuleiro."""
 def obter_jogada_computador(tabuleiro):
-  """Escolhe aleatoriamente uma casa livre no tabuleiro."""
   tamanho = len(tabuleiro)
   while True:
     linha = randint(0, tamanho - 1)
@@ -58,9 +54,8 @@ def obter_jogada_computador(tabuleiro):
     if jogada_valida(tabuleiro, linha, coluna):
       return linha, coluna
 
-
+"""Verifica se o jogador completou linha, coluna ou diagonal."""
 def verificar_vitoria(tabuleiro, jogador):
-  """Verifica se o jogador completou linha, coluna ou diagonal."""
   tamanho = len(tabuleiro)
 
   for linha in tabuleiro:
@@ -79,14 +74,12 @@ def verificar_vitoria(tabuleiro, jogador):
 
   return False
 
-
+"""Retorna True se não houver mais casas vazias (0)."""
 def verificar_empate(tabuleiro):
-  """Retorna True se não houver mais casas vazias (0)."""
   return all(celula != 0 for linha in tabuleiro for celula in linha)
 
-
+"""Permite escolher entre 1 jogador (vs. Bot) ou 2 jogadores."""
 def escolher_modo():
-  """Permite escolher entre 1 jogador (vs. Bot) ou 2 jogadores."""
   while True:
     print("\n--- MODO DE JOGO ---")
     print("1 - 1 Jogador (Você [X] vs. Computador [O])")
@@ -96,9 +89,8 @@ def escolher_modo():
       return int(opcao)
     print("Opção inválida! Digite 1 ou 2.")
 
-
+"""Executa uma partida e retorna '1', '2' ou 'empate'."""
 def jogar_velha(modo, tamanho=3):
-  """Executa uma partida e retorna '1', '2' ou 'empate'."""
   tabuleiro = criar_tabuleiro(tamanho)
   jogador_atual = 1
 
